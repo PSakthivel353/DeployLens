@@ -1,0 +1,101 @@
+databases:
+  - name: deploylens-db
+    databaseName: deploylens
+    user: deploylens
+    plan: starter
+
+services:
+  - type: redis
+    name: deploylens-redis
+    plan: starter
+    maxmemoryPolicy: noeviction
+
+  - type: web
+    name: deploylens-backend
+    runtime: docker
+    dockerfilePath: ./infra/docker/backend.Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: MOCK_GITHUB_MODE
+        value: "false"
+      - key: SEED_DEMO_DATA_ON_STARTUP
+        value: "false"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: deploylens-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: deploylens-redis
+          property: connectionString
+      - key: CELERY_BROKER_URL
+        fromService:
+          type: redis
+          name: deploylens-redis
+          property: connectionString
+      - key: CELERY_RESULT_BACKEND
+        fromService:
+          type: redis
+          name: deploylens-redis
+          property: connectionString
+      - key: GITHUB_APP_ID
+        sync: false
+      - key: GITHUB_PRIVATE_KEY
+        sync: false
+      - key: GITHUB_WEBHOOK_SECRET
+        sync: false
+      - key: LLM_PROVIDER
+        value: openai
+      - key: OPENAI_API_KEY
+        sync: false
+
+  - type: worker
+    name: deploylens-worker
+    runtime: docker
+    dockerfilePath: ./infra/docker/worker.Dockerfile
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: deploylens-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: deploylens-redis
+          property: connectionString
+      - key: CELERY_BROKER_URL
+        fromService:
+          type: redis
+          name: deploylens-redis
+          property: connectionString
+      - key: CELERY_RESULT_BACKEND
+        fromService:
+          type: redis
+          name: deploylens-redis
+          property: connectionString
+      - key: SECRET_KEY
+        fromService:
+          type: web
+          name: deploylens-backend
+          envVarKey: SECRET_KEY
+      - key: ENCRYPTION_KEY
+        sync: false
+
+  - type: web
+    name: deploylens-frontend
+    runtime: docker
+    dockerfilePath: ./infra/docker/frontend.Dockerfile
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        sync: false

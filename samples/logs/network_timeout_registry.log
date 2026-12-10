@@ -1,0 +1,5 @@
+2026-12-08T17:09:05.120Z ##[group]Push image to container registry
+2026-12-08T17:09:35.122Z Get "https://ghcr.io/v2/": dial tcp 140.82.114.34:443: i/o timeout
+2026-12-08T17:09:45.125Z Retrying request (attempt 2/3)...
+2026-12-08T17:10:15.130Z Error: Get "https://ghcr.io/v2/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-08T17:10:15.135Z ##[error]Process completed with exit code 1.

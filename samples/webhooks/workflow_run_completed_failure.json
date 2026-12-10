@@ -1,0 +1,31 @@
+{
+  "action": "completed",
+  "installation": {
+    "id": 55001122
+  },
+  "repository": {
+    "id": 900102,
+    "full_name": "acme-cloud/payments-api",
+    "default_branch": "main"
+  },
+  "workflow_run": {
+    "id": 987654321,
+    "name": "Backend Test & Migrate",
+    "run_number": 412,
+    "run_attempt": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "head_branch": "main",
+    "head_sha": "deadbeef1234567890abcdef1234567890abcdef",
+    "head_commit": {
+      "message": "db: add tax_rate_bps column to invoices"
+    },
+    "actor": {
+      "login": "alex-rivera"
+    },
+    "html_url": "https://github.com/acme-cloud/payments-api/actions/runs/987654321",
+    "run_started_at": "2026-12-09T14:00:00Z",
+    "updated_at": "2026-12-09T14:03:12Z"
+  }
+}

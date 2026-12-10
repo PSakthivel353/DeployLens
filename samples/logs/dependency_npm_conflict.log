@@ -1,0 +1,9 @@
+2026-12-08T15:02:11.010Z ##[group]Run npm ci
+2026-12-08T15:02:14.330Z npm error code ERESOLVE
+2026-12-08T15:02:14.331Z npm error ERESOLVE could not resolve
+2026-12-08T15:02:14.332Z npm error While resolving: react-day-picker@8.10.1
+2026-12-08T15:02:14.333Z npm error Found: react@19.0.0
+2026-12-08T15:02:14.334Z npm error Could not resolve dependency:
+2026-12-08T15:02:14.335Z npm error peer react@"^16.8.0 || ^17.0.0 || ^18.0.0" from react-day-picker@8.10.1
+2026-12-08T15:02:14.336Z npm error Fix the upstream dependency conflict, or retry npm ci with --legacy-peer-deps
+2026-12-08T15:02:14.380Z ##[error]Process completed with exit code 1.

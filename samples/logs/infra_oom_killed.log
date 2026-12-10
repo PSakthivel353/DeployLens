@@ -1,0 +1,6 @@
+2026-12-08T18:22:01.004Z ##[group]Run webpack production bundle
+2026-12-08T18:22:45.110Z <--- Last few GCs --->
+2026-12-08T18:22:45.111Z [2841:0x64b1000]    44120 ms: Mark-Compact 2042.1 (2089.3) -> 2040.8 (2090.1) MB
+2026-12-08T18:22:45.112Z FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+2026-12-08T18:22:45.901Z /home/runner/work/_temp/4b21c.sh: line 1:  2841 Aborted (core dumped)
+2026-12-08T18:22:45.910Z ##[error]Process completed with exit code 137.

@@ -1,0 +1,30 @@
+{
+  "action": "completed",
+  "installation": {
+    "id": 55001122
+  },
+  "repository": {
+    "id": 900103,
+    "full_name": "acme-cloud/checkout-service",
+    "default_branch": "main"
+  },
+  "workflow_job": {
+    "id": 77112233,
+    "run_id": 987654399,
+    "run_attempt": 1,
+    "workflow_name": "Build & Deploy Checkout",
+    "name": "docker-build-and-push",
+    "head_branch": "main",
+    "head_sha": "cafe1234567890abcdef1234567890abcdef1234",
+    "status": "completed",
+    "conclusion": "failure",
+    "runner_name": "ubuntu-24.04",
+    "started_at": "2026-12-09T15:10:00Z",
+    "completed_at": "2026-12-09T15:12:04Z",
+    "html_url": "https://github.com/acme-cloud/checkout-service/actions/runs/987654399/job/77112233",
+    "steps": [
+      {"name": "Checkout", "status": "completed", "conclusion": "success", "number": 1},
+      {"name": "Build image", "status": "completed", "conclusion": "failure", "number": 2}
+    ]
+  }
+}

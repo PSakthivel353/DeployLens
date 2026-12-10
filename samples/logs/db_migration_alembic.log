@@ -1,0 +1,7 @@
+2026-12-08T16:18:22.001Z ##[group]Run database migrations
+2026-12-08T16:18:22.540Z Connecting to postgresql://deploylens:S3cr3tP4ssword99@prod-db.internal:5432/appdb
+2026-12-08T16:18:23.100Z INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-12-08T16:18:23.220Z INFO  [alembic.runtime.migration] Running upgrade 0014_add_orders -> 0015_alter_invoices
+2026-12-08T16:18:23.512Z sqlalchemy.exc.ProgrammingError: (psycopg.errors.DuplicateColumn) column "tax_rate_bps" of relation "invoices" already exists
+2026-12-08T16:18:23.513Z [SQL: ALTER TABLE invoices ADD COLUMN tax_rate_bps INTEGER NOT NULL]
+2026-12-08T16:18:23.530Z ##[error]Process completed with exit code 1.

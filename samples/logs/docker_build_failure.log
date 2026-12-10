@@ -1,0 +1,15 @@
+2026-12-08T12:20:01.005Z ##[group]Build and push Docker image
+2026-12-08T12:20:02.114Z #1 [internal] load build definition from Dockerfile
+2026-12-08T12:20:04.510Z #5 [stage-1 2/5] COPY --from=builder /app/dist /app/dist
+2026-12-08T12:20:05.002Z #5 ERROR: failed to calculate checksum of ref "mobyd6e4::9ab12": "/app/dist": not found
+2026-12-08T12:20:05.005Z ------
+2026-12-08T12:20:05.006Z  > [stage-1 2/5] COPY --from=builder /app/dist /app/dist:
+2026-12-08T12:20:05.007Z ------
+2026-12-08T12:20:05.012Z Dockerfile:18
+2026-12-08T12:20:05.013Z --------------------
+2026-12-08T12:20:05.014Z   16 |     FROM node:22-alpine AS stage-1
+2026-12-08T12:20:05.015Z   17 |     WORKDIR /app
+2026-12-08T12:20:05.016Z   18 | >>> COPY --from=builder /app/dist /app/dist
+2026-12-08T12:20:05.017Z --------------------
+2026-12-08T12:20:05.020Z ERROR: failed to solve: failed to compute cache key: "/app/dist": not found
+2026-12-08T12:20:05.041Z ##[error]buildx failed with: ERROR: failed to solve: "/app/dist": not found

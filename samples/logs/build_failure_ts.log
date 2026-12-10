@@ -1,0 +1,14 @@
+2026-12-08T10:12:01.102Z ##[group]Run npm run build
+2026-12-08T10:12:02.410Z > web-dashboard@1.4.2 build
+2026-12-08T10:12:02.411Z > next build
+2026-12-08T10:12:04.119Z   ▲ Next.js 15.1.0
+2026-12-08T10:12:05.890Z    Creating an optimized production build ...
+2026-12-08T10:12:11.203Z    Linting and checking validity of types ...
+2026-12-08T10:12:14.774Z Failed to compile.
+2026-12-08T10:12:14.775Z ./src/components/BillingCard.tsx:48:19
+2026-12-08T10:12:14.776Z Type error: Property 'subscriptionTier' does not exist on type 'OrganizationSummary'.
+2026-12-08T10:12:14.777Z   46 |   return (
+2026-12-08T10:12:14.778Z   47 |     <div className="rounded border p-4">
+2026-12-08T10:12:14.779Z > 48 |       <span>{org.subscriptionTier}</span>
+2026-12-08T10:12:14.780Z      |                   ^
+2026-12-08T10:12:14.781Z ##[error]Process completed with exit code 1.

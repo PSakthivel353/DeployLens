@@ -1,0 +1,14 @@
+2026-12-08T11:04:10.011Z ##[group]Run pytest -v
+2026-12-08T11:04:11.120Z ============================= test session starts ==============================
+2026-12-08T11:04:11.121Z platform linux -- Python 3.12.2, pytest-8.3.3, pluggy-1.5.0
+2026-12-08T11:04:13.450Z collected 42 items
+2026-12-08T11:04:14.901Z tests/test_billing.py::test_prorate_upgrade FAILED                       [ 68%]
+2026-12-08T11:04:15.104Z =================================== FAILURES ===================================
+2026-12-08T11:04:15.105Z _____________________________ test_prorate_upgrade _____________________________
+2026-12-08T11:04:15.106Z     def test_prorate_upgrade():
+2026-12-08T11:04:15.107Z         amount = calculate_proration(days_remaining=15, monthly_cents=3000)
+2026-12-08T11:04:15.108Z >       assert amount == 1500
+2026-12-08T11:04:15.109Z E       AssertionError: assert 1450 == 1500
+2026-12-08T11:04:15.110Z tests/test_billing.py:29: AssertionError
+2026-12-08T11:04:15.200Z ========================= 1 failed, 41 passed in 4.08s =========================
+2026-12-08T11:04:15.220Z ##[error]Process completed with exit code 1.

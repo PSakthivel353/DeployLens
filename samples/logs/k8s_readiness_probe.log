@@ -1,0 +1,6 @@
+2026-12-08T19:05:12.008Z ##[group]Wait for Kubernetes rollout
+2026-12-08T19:05:12.400Z deployment.apps/checkout-service configured
+2026-12-08T19:05:12.900Z Waiting for deployment "checkout-service" rollout to finish: 1 old replicas are pending termination...
+2026-12-08T19:10:12.905Z error: deployment "checkout-service" exceeded its progress deadline
+2026-12-08T19:10:13.100Z Pod checkout-service-7f9b8c-xk29p status: CrashLoopBackOff (Readiness probe failed: HTTP probe failed with statuscode: 503)
+2026-12-08T19:10:13.120Z ##[error]Process completed with exit code 1.
