@@ -15,6 +15,7 @@ services:
     name: deploylens-redis
     plan: free
     maxmemoryPolicy: noeviction
+    ipAllowList: []
 
   - type: web
     name: deploylens-backend
